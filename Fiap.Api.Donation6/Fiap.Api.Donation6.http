@@ -1,0 +1,6 @@
+@Fiap.Api.Donation6_HostAddress = http://localhost:5152
+
+GET {{Fiap.Api.Donation6_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
