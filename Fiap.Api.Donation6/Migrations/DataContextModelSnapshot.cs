@@ -40,7 +40,8 @@ namespace Fiap.Api.Donation6.Migrations
 
                     b.HasKey("CategoriaId");
 
-                    b.HasIndex("NomeCategoria");
+                    b.HasIndex("NomeCategoria")
+                        .IsUnique();
 
                     b.ToTable("Categoria", (string)null);
 

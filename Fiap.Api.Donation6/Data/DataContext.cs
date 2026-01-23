@@ -28,7 +28,7 @@ namespace Fiap.Api.Donation6.Data
                 entity.Property(c => c.Descricao)
                         .HasMaxLength(100);
 
-                entity.HasIndex(c => c.NomeCategoria);
+                entity.HasIndex(c => c.NomeCategoria).IsUnique();
 
             });
 

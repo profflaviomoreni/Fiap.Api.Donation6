@@ -1,4 +1,6 @@
-﻿namespace Fiap.Api.Donation6.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Fiap.Api.Donation6.Models
 {
     public class UsuarioModel
     {
