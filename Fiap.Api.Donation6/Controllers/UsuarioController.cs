@@ -1,4 +1,5 @@
-﻿using Fiap.Api.Donation6.Data;
+﻿using AutoMapper;
+using Fiap.Api.Donation6.Data;
 using Fiap.Api.Donation6.Models;
 using Fiap.Api.Donation6.Repository;
 using Fiap.Api.Donation6.Repository.Interfaces;
@@ -16,10 +17,13 @@ namespace Fiap.Api.Donation6.Controllers
 
         private readonly AuthTokenService _authTokenService;
 
-        public UsuarioController(DataContext dataContext, IConfiguration configuration)
+        private readonly IMapper _mapper;
+
+        public UsuarioController(DataContext dataContext, IConfiguration configuration, IMapper mapper)
         {
             _usuarioRepository = new UsuarioRepository(dataContext);
             _authTokenService = new AuthTokenService(configuration);
+            _mapper = mapper;
         }
 
 
@@ -28,18 +32,17 @@ namespace Fiap.Api.Donation6.Controllers
         {
             var usuarios = _usuarioRepository.FindAll();
 
-            var listaUsuariosVM = new List<UsuarioResponseVM>();
+            //var listaUsuariosVM = new List<UsuarioResponseVM>();
+            //foreach(var item in usuarios)
+            //{
+            //    var usuarioVM = new UsuarioResponseVM();
+            //    usuarioVM.UsuarioId = item.UsuarioId;
+            //    usuarioVM.NomeUsuario = item.NomeUsuario;
+            //    usuarioVM.EmailUsuario = item.EmailUsuario;
+            //    listaUsuariosVM.Add(usuarioVM);
+            //}
 
-            foreach(var item in usuarios)
-            {
-                var usuarioVM = new UsuarioResponseVM();
-                usuarioVM.UsuarioId = item.UsuarioId;
-                usuarioVM.NomeUsuario = item.NomeUsuario;
-                usuarioVM.EmailUsuario = item.EmailUsuario;
-
-                listaUsuariosVM.Add(usuarioVM);
-            }
-
+            var listaUsuariosVM = _mapper.Map<IList<UsuarioResponseVM>>(usuarios);
 
             return Ok(listaUsuariosVM);
         }
@@ -53,11 +56,12 @@ namespace Fiap.Api.Donation6.Controllers
                 return NotFound();
 
 
-            var usuarioVM = new UsuarioResponseVM();
-            usuarioVM.UsuarioId = usuarioModel.UsuarioId;
-            usuarioVM.NomeUsuario = usuarioModel.NomeUsuario;
-            usuarioVM.EmailUsuario = usuarioModel.EmailUsuario;
+            //var usuarioVM = new UsuarioResponseVM();
+            //usuarioVM.UsuarioId = usuarioModel.UsuarioId;
+            //usuarioVM.NomeUsuario = usuarioModel.NomeUsuario;
+            //usuarioVM.EmailUsuario = usuarioModel.EmailUsuario;
 
+            var usuarioVM = _mapper.Map<UsuarioResponseVM>(usuarioModel);
 
             return Ok(usuarioVM);
         }

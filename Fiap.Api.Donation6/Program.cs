@@ -1,3 +1,5 @@
+using Asp.Versioning;
+using Fiap.Api.Donation6;
 using Fiap.Api.Donation6.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -43,6 +45,29 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
         };
     });
+#endregion
+
+
+#region AutoMapper
+builder.Services.AddAutoMapper( config =>
+{
+    config.AddProfile<MappingProfile>();
+});
+#endregion
+
+#region Versionamento
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(3, 0);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+    options.UnsupportedApiVersionStatusCode = 421;
+})
+.AddApiExplorer(options =>
+{
+    options.GroupNameFormat = "'v'VVV";        // ex: "v1", "v2"
+    options.SubstituteApiVersionInUrl = true;
+});
 #endregion
 
 
