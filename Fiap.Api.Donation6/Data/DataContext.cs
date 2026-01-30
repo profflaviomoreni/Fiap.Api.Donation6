@@ -12,6 +12,8 @@ namespace Fiap.Api.Donation6.Data
 
         public DbSet<ProdutoModel> Produtos { get; set; }
 
+        public DbSet<TrocaModel> Trocas { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -126,7 +128,38 @@ namespace Fiap.Api.Donation6.Data
             });
             #endregion
 
-            base.OnModelCreating(modelBuilder);
+
+            #region Troca
+            modelBuilder.Entity<TrocaModel>(entity =>
+            {
+                entity.ToTable("Troca");
+                entity.HasKey(e => e.TrocaId);
+
+                entity.Property(e => e.TrocaStatus)
+                      .IsRequired();
+
+                entity.Property(e => e.DataCriacao)
+                      .IsRequired();
+
+                entity.HasOne(e => e.Usuario)
+                    .WithMany()
+                    .HasForeignKey(e => e.UsuarioId)
+                    .IsRequired();
+
+                entity.HasOne( e => e.ProdutoMeu )
+                    .WithMany()
+                    .HasForeignKey( e => e.ProdutoIdMeu )
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                entity.HasOne(e => e.ProdutoEscolhido)
+                   .WithMany()
+                   .HasForeignKey(e => e.ProdutoIdEscolhido)
+                   .OnDelete(DeleteBehavior.NoAction);
+
+            });
+            #endregion
+
+                base.OnModelCreating(modelBuilder);
         }
 
         public DataContext(DbContextOptions options) : base(options)

@@ -1,6 +1,9 @@
 using Asp.Versioning;
 using Fiap.Api.Donation6;
 using Fiap.Api.Donation6.Data;
+using Fiap.Api.Donation6.Repository;
+using Fiap.Api.Donation6.Repository.Interfaces;
+using Fiap.Api.Donation6.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -30,7 +33,6 @@ builder.Services.AddDbContext<DataContext>(
 );
 #endregion
 
-
 #region Auth
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer( o =>
@@ -46,7 +48,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 #endregion
-
 
 #region AutoMapper
 builder.Services.AddAutoMapper( config =>
@@ -69,6 +70,17 @@ builder.Services.AddApiVersioning(options =>
     options.SubstituteApiVersionInUrl = true;
 });
 #endregion
+
+
+#region Injecao Dependecia e Inversao Controle
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<IProdutoRepository, ProdutoRepository>();
+builder.Services.AddScoped<ITrocaRepository, TrocaTextRepository>();
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+
+builder.Services.AddScoped<ITrocaService, TrocaService>();
+#endregion
+
 
 
 var app = builder.Build();

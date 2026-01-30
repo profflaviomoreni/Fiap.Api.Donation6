@@ -113,6 +113,38 @@ namespace Fiap.Api.Donation6.Migrations
                     b.ToTable("Produto", (string)null);
                 });
 
+            modelBuilder.Entity("Fiap.Api.Donation6.Models.TrocaModel", b =>
+                {
+                    b.Property<Guid>("TrocaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProdutoIdEscolhido")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProdutoIdMeu")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TrocaStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TrocaId");
+
+                    b.HasIndex("ProdutoIdEscolhido");
+
+                    b.HasIndex("ProdutoIdMeu");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Troca", (string)null);
+                });
+
             modelBuilder.Entity("Fiap.Api.Donation6.Models.UsuarioModel", b =>
                 {
                     b.Property<int>("UsuarioId")
@@ -184,6 +216,33 @@ namespace Fiap.Api.Donation6.Migrations
                         .IsRequired();
 
                     b.Navigation("Categoria");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Fiap.Api.Donation6.Models.TrocaModel", b =>
+                {
+                    b.HasOne("Fiap.Api.Donation6.Models.ProdutoModel", "ProdutoEscolhido")
+                        .WithMany()
+                        .HasForeignKey("ProdutoIdEscolhido")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Fiap.Api.Donation6.Models.ProdutoModel", "ProdutoMeu")
+                        .WithMany()
+                        .HasForeignKey("ProdutoIdMeu")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Fiap.Api.Donation6.Models.UsuarioModel", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProdutoEscolhido");
+
+                    b.Navigation("ProdutoMeu");
 
                     b.Navigation("Usuario");
                 });

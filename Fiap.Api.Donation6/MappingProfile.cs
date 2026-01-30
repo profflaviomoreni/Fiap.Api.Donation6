@@ -29,6 +29,9 @@ namespace Fiap.Api.Donation6
                 );
 
 
+            CreateMap<TrocaRequestVM, TrocaModel>();
+
+
         }
     }
 }

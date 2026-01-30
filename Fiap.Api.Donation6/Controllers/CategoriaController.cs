@@ -1,6 +1,4 @@
-﻿using Fiap.Api.Donation6.Data;
-using Fiap.Api.Donation6.Models;
-using Fiap.Api.Donation6.Repository;
+﻿using Fiap.Api.Donation6.Models;
 using Fiap.Api.Donation6.Repository.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,9 +11,9 @@ namespace Fiap.Api.Donation6.Controllers
 
         private readonly ICategoriaRepository _categoriaRepository;
 
-        public CategoriaController(DataContext dataContext)
+        public CategoriaController(ICategoriaRepository categoriaRepository)
         {
-            _categoriaRepository = new CategoriaRepository(dataContext);                    
+            _categoriaRepository = categoriaRepository;            
         }
 
 
